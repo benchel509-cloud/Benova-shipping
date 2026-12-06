@@ -202,6 +202,75 @@ function trackParcel(){
  document.getElementById("trackMessage").textContent=n?msg:"Tanpri antre nimewo swivi ou.";
 }
 </script>
+ 
+<section id="demande-achat" style="background:#f3f7f4;padding:45px 6%;">
+  <div style="max-width:650px;margin:auto;background:white;padding:25px;border-radius:12px;">
+    <h2 style="text-align:center;color:#159447;">Fè yon demann acha</h2>
+    <p style="text-align:center;margin:10px 0 20px;">Voye pwodwi ou vle nou achte pou ou.</p>
+
+    <form id="achatForm">
+      <label>Non konplè</label>
+      <input id="nom" required placeholder="Non ou" style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Nimewo telefòn / WhatsApp</label>
+      <input id="tel" required placeholder="+509..." style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Ki sit ou vle achte ladan?</label>
+      <select id="site" style="width:100%;padding:12px;margin:7px 0 15px;">
+        <option>SHEIN</option>
+        <option>TEMU</option>
+        <option>Amazon</option>
+        <option>AliExpress</option>
+        <option>Alibaba</option>
+        <option>Lòt sit</option>
+      </select>
+
+      <label>Lyen pwodwi a</label>
+      <input id="lien" type="url" required placeholder="Kole lyen pwodwi a" style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Non pwodwi a</label>
+      <input id="pwodwi" required placeholder="Non pwodwi a" style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Pri pwodwi a (USD)</label>
+      <input id="pri" type="number" min="0" step="0.01" required placeholder="0.00" style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Kantite</label>
+      <input id="kantite" type="number" min="1" value="1" required style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Gwosè / Koulè</label>
+      <input id="gwose" placeholder="Egzanp: M, nwa" style="width:100%;padding:12px;margin:7px 0 15px;">
+
+      <label>Nòt espesyal</label>
+      <textarea id="not" placeholder="Lòt detay..." style="width:100%;padding:12px;margin:7px 0 15px;"></textarea>
+
+      <button type="submit" style="width:100%;background:#159447;color:white;padding:15px;border:0;border-radius:7px;font-weight:bold;font-size:16px;">
+        VOYE DEMANN MWEN SOU WHATSAPP
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById("achatForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const mesaj = `BONJOU BENOVA SHIPPING !
+
+DEMANN ACHAT
+Non: ${document.getElementById("nom").value}
+Telefòn: ${document.getElementById("tel").value}
+Sit: ${document.getElementById("site").value}
+Lyen: ${document.getElementById("lien").value}
+Pwodwi: ${document.getElementById("pwodwi").value}
+Pri: $${document.getElementById("pri").value}
+Kantite: ${document.getElementById("kantite").value}
+Gwosè/Koulè: ${document.getElementById("gwose").value}
+Nòt: ${document.getElementById("not").value}`;
+
+  window.open("https://wa.me/50935641081?text=" + encodeURIComponent(mesaj), "_blank");
+});
+</script>
+
  <a href="https://wa.me/50935641081?text=Bonjou%20BENOVA%20SHIPPING"
 target="_blank"
 style="position:fixed;bottom:20px;right:15px;background:#159447;color:white;padding:15px;border-radius:40px;text-decoration:none;font-weight:bold;z-index:9999;">
