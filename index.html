@@ -1,4 +1,4 @@
-il
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -93,18 +93,111 @@ footer span{color:#4ce77f}
 <section class="section" id="services">
  <h2 id="servicesTitle">De fason nou ka ede ou</h2>
  <p class="sub" id="servicesSub">Chwazi sèvis ki koresponn ak bezwen ou.</p>
- <div class="cards">
+ 
+<div class="cards">
+
+  <!-- SÈVIS ACHTE POU MWEN -->
   <div class="card">
-   <div class="symbol">🛒</div>
-   <h3 id="buyTitle">Nou achte pou ou</h3>
-   <p id="buyText">Voye lyen pwodwi ou vle a. Nou ede ou fè acha a sou sit entènasyonal yo.</p>
+    <div class="symbol">🛍️</div>
+    <h3>Achte pou mwen</h3>
+    <p>Nou achte pwodwi ou vle yo sou sit entènasyonal yo.</p>
+
+    <button class="btn" type="button"
+      onclick="document.getElementById('achatForm').style.display='block';">
+      Achte pou mwen
+    </button>
+
+    <div id="achatForm" style="display:none;margin-top:20px;">
+      <h3>Fòm demann acha</h3>
+      <form onsubmit="envoyerAchat(event)">
+        <input id="aNom" required placeholder="Non konplè" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="aTel" required placeholder="Nimewo WhatsApp" style="width:100%;padding:12px;margin:7px 0;">
+
+        <select id="aSite" style="width:100%;padding:12px;margin:7px 0;">
+          <option>SHEIN</option>
+          <option>TEMU</option>
+          <option>Amazon</option>
+          <option>AliExpress</option>
+          <option>Alibaba</option>
+          <option>Lòt sit</option>
+        </select>
+
+        <input id="aLien" type="url" required placeholder="Lyen pwodwi a" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="aPwodwi" required placeholder="Non pwodwi a" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="aPri" type="number" min="0" step="0.01" required placeholder="Pri an USD" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="aKantite" type="number" min="1" value="1" required placeholder="Kantite" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="aGwose" placeholder="Gwosè / Koulè" style="width:100%;padding:12px;margin:7px 0;">
+        <textarea id="aNot" placeholder="Nòt espesyal" style="width:100%;padding:12px;margin:7px 0;"></textarea>
+
+        <button class="btn" type="submit">Voye demann mwen</button>
+      </form>
+    </div>
   </div>
+
+  <!-- SÈVIS RESEVWA COLIS -->
   <div class="card">
-   <div class="symbol">📦</div>
-   <h3 id="receiveTitle">Nou resevwa koli ou</h3>
-   <p id="receiveText">Ou achte poukont ou, epi ou itilize sèvis Benova Shipping pou resevwa koli ou an Ayiti.</p>
+    <div class="symbol">📦</div>
+    <h3>Resevwa colis mwen</h3>
+    <p>Nou resevwa colis ou achte sou entènèt epi transpòte li pou Ayiti.</p>
+
+    <button class="btn" type="button"
+      onclick="document.getElementById('colisForm').style.display='block';">
+      Resevwa colis mwen
+    </button>
+
+    <div id="colisForm" style="display:none;margin-top:20px;">
+      <h3>Fòm resepsyon colis</h3>
+      <form onsubmit="envoyerColis(event)">
+        <input id="cNom" required placeholder="Non konplè" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="cTel" required placeholder="Nimewo WhatsApp" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="cSit" required placeholder="Sit kote ou achte a" style="width:100%;padding:12px;margin:7px 0;">
+        <input id="cSuivi" required placeholder="Nimewo tracking colis la" style="width:100%;padding:12px;margin:7px 0;">
+        <textarea id="cDetay" placeholder="Deskripsyon colis la" style="width:100%;padding:12px;margin:7px 0;"></textarea>
+
+        <button class="btn" type="submit">Voye enfòmasyon colis mwen</button>
+      </form>
+    </div>
   </div>
- </div>
+
+</div>
+
+<script>
+function voyeMesajBenova(mesaj) {
+  const url = "https://wa.me/50935641081?text=" + encodeURIComponent(mesaj);
+  window.open(url, "_blank");
+}
+
+function envoyerAchat(e) {
+  e.preventDefault();
+
+  const mesaj = `DEMANN ACHAT BENOVA SHIPPING
+Non: ${document.getElementById("aNom").value}
+Telefòn: ${document.getElementById("aTel").value}
+Sit: ${document.getElementById("aSite").value}
+Lyen: ${document.getElementById("aLien").value}
+Pwodwi: ${document.getElementById("aPwodwi").value}
+Pri USD: ${document.getElementById("aPri").value}
+Kantite: ${document.getElementById("aKantite").value}
+Gwosè/Koulè: ${document.getElementById("aGwose").value}
+Nòt: ${document.getElementById("aNot").value}`;
+
+  voyeMesajBenova(mesaj);
+}
+
+function envoyerColis(e) {
+  e.preventDefault();
+
+  const mesaj = `RESEPSYON COLIS BENOVA SHIPPING
+Non: ${document.getElementById("cNom").value}
+Telefòn: ${document.getElementById("cTel").value}
+Sit acha: ${document.getElementById("cSit").value}
+Tracking: ${document.getElementById("cSuivi").value}
+Detay: ${document.getElementById("cDetay").value}`;
+
+  voyeMesajBenova(mesaj);
+}
+</script>
+
 </section>
 
 <section class="section green">
