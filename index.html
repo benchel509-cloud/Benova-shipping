@@ -249,8 +249,7 @@ Detay: ${done.deskripsyon_colis}`;
     voyeMesajBenova(mesaj);
 
   } catch (erreur) {
-    alert("Nou pa kapab anrejistre colis la. Tanpri eseye ankò.");
-    console.error(erreur);
+    alert("ERÈ: " + erreur.message);
   } finally {
     bouton.disabled = false;
     bouton.textContent = "Voye demann";
