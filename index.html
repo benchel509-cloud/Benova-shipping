@@ -499,5 +499,70 @@ function benovaLogout() {
   document.getElementById("admin-message").textContent = "Ou dekonekte.";
 }
 </script>
+ 
+<section id="suivi-benova" style="background:#fff;padding:25px 15px;margin:25px auto;border-radius:14px;max-width:650px;text-align:center;color:#111">
+  <h2 style="color:#087b43">SWIVI COLIS OU</h2>
+  <p>Antre nimewo tracking ou pou verifye estati colis ou.</p>
+
+  <input
+    type="text"
+    id="benova-tracking"
+    placeholder="Egzanp: BNV-2026-001"
+    style="width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"
+  >
+
+  <button
+    onclick="benovaSwiv()"
+    style="background:#087b43;color:white;padding:13px 25px;border:0;border-radius:8px;margin-top:12px"
+  >
+    Verifye colis mwen
+  </button>
+
+  <div id="benova-repons" style="margin-top:18px;font-weight:bold"></div>
+</section>
+
+<script>
+async function benovaSwiv() {
+  const tracking = document.getElementById("benova-tracking").value.trim();
+  const repons = document.getElementById("benova-repons");
+
+  if (!tracking) {
+    repons.textContent = "Tanpri antre nimewo tracking ou.";
+    return;
+  }
+
+  repons.textContent = "N ap verifye colis ou...";
+
+  try {
+    const r = await fetch(
+      "https://vvcrgwegpdghabniaccb.supabase.co/rest/v1/rpc/swiv_colis",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "sb_publishable_rKIgi9TSzU_spu2otLleGg_vVLdO7eS"
+        },
+        body: JSON.stringify({ p_tracking: tracking })
+      }
+    );
+
+    if (!r.ok) throw new Error("Erè koneksyon");
+
+    const done = await r.json();
+
+    if (!done.length) {
+      repons.textContent = "Nou pa jwenn colis sa a. Verifye nimewo tracking la.";
+      return;
+    }
+
+    repons.textContent =
+      "Estati colis ou: " + done[0].statut +
+      " | Dat resepsyon: " + (done[0].date_reception || "Pa disponib");
+
+  } catch (e) {
+    repons.textContent = "Nou pa kapab verifye colis la. Eseye ankò.";
+  }
+}
+</script>
 </body>
 </html>
