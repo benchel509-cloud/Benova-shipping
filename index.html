@@ -200,19 +200,63 @@ Nòt: ${document.getElementById("aNot").value}`;
   voyeMesajBenova(mesaj);
 }
 
-function envoyerColis(e) {
+
+async function envoyerColis(e) {
   e.preventDefault();
 
-  const mesaj = `RESEPSYON COLIS BENOVA SHIPPING
-Non: ${document.getElementById("cNom").value}
-Telefòn: ${document.getElementById("cTel").value}
-Sit acha: ${document.getElementById("cSit").value}
-Tracking: ${document.getElementById("cSuivi").value}
-Livrezon: ${document.getElementById("cLivrezon").value}
-Detay: ${document.getElementById("cDetay").value}`;
+  const bouton = e.target.querySelector('button[type="submit"]');
+  bouton.disabled = true;
+  bouton.textContent = "Anrejistreman...";
 
-  voyeMesajBenova(mesaj);
+  const done = {
+    nom_client: document.getElementById("cNom").value,
+    telephone: document.getElementById("cTel").value,
+    site_achat: document.getElementById("cSit").value,
+    numero_tracking: document.getElementById("cSuivi").value,
+    deskripsyon_colis: document.getElementById("cDetay").value,
+    mode_livraison: document.getElementById("cLivrezon").value,
+    statut: "Resevwa nan depo",
+    date_reception: new Date().toISOString().slice(0, 10)
+  };
+
+  try {
+    const repons = await fetch(
+      "https://vvcrgwegpdghabniaccb.supabase.co/rest/v1/colis",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "METE_PUBLISHABLE_KEY_LA_ISIT",
+          "Authorization": "Bearer METE_PUBLISHABLE_KEY_LA_ISIT",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(done)
+      }
+    );
+
+    if (!repons.ok) {
+      throw new Error(await repons.text());
+    }
+
+    const mesaj = `RESEPSYON COLIS BENOVA SHIPPING
+Non: ${done.nom_client}
+Telefòn: ${done.telephone}
+Sit acha: ${done.site_achat}
+Tracking: ${done.numero_tracking}
+Livrezon: ${done.mode_livraison}
+Detay: ${done.deskripsyon_colis}`;
+
+    voyeMesajBenova(mesaj);
+
+  } catch (erreur) {
+    alert("Nou pa kapab anrejistre colis la. Tanpri eseye ankò.");
+    console.error(erreur);
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Voye demann";
+  }
 }
+
 </script>
 
 </section>
