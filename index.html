@@ -359,5 +359,146 @@ target="_blank"
 style="position:fixed;bottom:20px;right:15px;background:#159447;color:white;padding:15px;border-radius:40px;text-decoration:none;font-weight:bold;z-index:9999;">
 WhatsApp
 </a>
+ 
+<section id="benova-admin" style="background:#f1f5f2;padding:20px;margin:25px 0;border-radius:14px;color:#111">
+  <h2 style="color:#087b43">BENOVA SHIPPING — ADMIN</h2>
+  <div id="admin-login">
+    <h3>Konekte Administratè</h3>
+    <input id="admin-email" type="email" placeholder="Imèl administratè" style="width:100%;padding:12px;margin:6px 0">
+    <input id="admin-password" type="password" placeholder="Modpas" style="width:100%;padding:12px;margin:6px 0">
+    <button onclick="benovaLogin()" style="background:#087b43;color:white;padding:12px 20px;border:0;border-radius:7px">Konekte</button>
+  </div>
+  <div id="admin-panel" hidden>
+    <h3>Jesyon Colis yo</h3>
+    <button onclick="benovaLoad()" style="background:#087b43;color:white;padding:10px;border:0;border-radius:7px">Rafrechi lis la</button>
+    <div id="admin-colis" style="margin-top:15px"></div>
+    <button onclick="benovaLogout()" style="background:#333;color:white;padding:10px;border:0;border-radius:7px">Dekonekte</button>
+  </div>
+  <p id="admin-message"></p>
+</section>
+
+<script>
+const BNV_URL = "https://vvcrgwegpdghabniaccb.supabase.co";
+const BNV_KEY = "sb_publishable_rKIgi9TSzU_spu2otLleGg_vVLdO7eS";
+let bnvToken = "";
+
+async function benovaLogin() {
+  const msg = document.getElementById("admin-message");
+  msg.textContent = "Koneksyon an ap fèt...";
+  try {
+    const r = await fetch(BNV_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": BNV_KEY
+      },
+      body: JSON.stringify({
+        email: document.getElementById("admin-email").value,
+        password: document.getElementById("admin-password").value
+      })
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.msg || data.message || "Koneksyon echwe");
+    bnvToken = data.access_token;
+
+    const check = await fetch(
+      BNV_URL + "/rest/v1/admin_users?select=user_id&user_id=eq." + data.user.id,
+      { headers: { apikey: BNV_KEY, Authorization: "Bearer " + bnvToken } }
+    );
+    const admins = await check.json();
+    if (!check.ok || !admins.length) throw new Error("Kont sa a pa gen dwa administratè.");
+
+    document.getElementById("admin-login").hidden = true;
+    document.getElementById("admin-panel").hidden = false;
+    msg.textContent = "Byenveni nan Dashboard BENOVA SHIPPING.";
+    benovaLoad();
+  } catch (e) {
+    msg.textContent = "Erè: " + e.message;
+  }
+}
+
+async function benovaLoad() {
+  const area = document.getElementById("admin-colis");
+  area.textContent = "Ap chèche colis yo...";
+  try {
+    const r = await fetch(
+      BNV_URL + "/rest/v1/colis?select=*&order=created_at.desc",
+      { headers: { apikey: BNV_KEY, Authorization: "Bearer " + bnvToken } }
+    );
+    const rows = await r.json();
+    if (!r.ok) throw new Error("Nou pa kapab chaje colis yo.");
+    area.replaceChildren();
+
+    if (!rows.length) {
+      area.textContent = "Pa gen colis pou kounye a.";
+      return;
+    }
+
+    rows.forEach(c => {
+      const card = document.createElement("div");
+      card.style.cssText = "background:white;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #ddd";
+      const info = document.createElement("p");
+      info.textContent =
+        "Tracking: " + (c.numero_tracking || "Pa bay") +
+        " | Non: " + (c.nom_client || "") +
+        " | Telefòn: " + (c.telephone || "") +
+        " | Sit: " + (c.site_achat || "") +
+        " | Livrezon: " + (c.mode_livraison || "") +
+        " | Detay: " + (c.deskripsyon_colis || "") +
+        " | Dat: " + (c.date_reception || "");
+      card.appendChild(info);
+
+      const select = document.createElement("select");
+      select.style.cssText = "padding:10px;width:100%;margin:8px 0";
+      ["Resevwa nan depo","An transpò","Rive Ayiti","Disponib pou pran","Livre"].forEach(s => {
+        const o = document.createElement("option");
+        o.value = s;
+        o.textContent = s;
+        if (s === c.statut) o.selected = true;
+        select.appendChild(o);
+      });
+
+      const btn = document.createElement("button");
+      btn.textContent = "Sove nouvo estati";
+      btn.style.cssText = "background:#087b43;color:white;padding:10px;border:0;border-radius:7px";
+      btn.onclick = () => benovaUpdate(c.id, select.value);
+      card.appendChild(select);
+      card.appendChild(btn);
+      area.appendChild(card);
+    });
+  } catch (e) {
+    area.textContent = "Erè: " + e.message;
+  }
+}
+
+async function benovaUpdate(id, statut) {
+  try {
+    const r = await fetch(BNV_URL + "/rest/v1/colis?id=eq." + encodeURIComponent(id), {
+      method: "PATCH",
+      headers: {
+        apikey: BNV_KEY,
+        Authorization: "Bearer " + bnvToken,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({ statut })
+    });
+    if (!r.ok) throw new Error(await r.text());
+    alert("Estati colis la mete ajou!");
+    benovaLoad();
+  } catch (e) {
+    alert("Erè pandan mizajou: " + e.message);
+  }
+}
+
+function benovaLogout() {
+  bnvToken = "";
+  document.getElementById("admin-login").hidden = false;
+  document.getElementById("admin-panel").hidden = true;
+  document.getElementById("admin-password").value = "";
+  document.getElementById("admin-message").textContent = "Ou dekonekte.";
+}
+</script>
+ 
 </body>
 </html>
