@@ -499,28 +499,6 @@ function benovaLogout() {
   document.getElementById("admin-message").textContent = "Ou dekonekte.";
 }
 </script>
- 
-<section id="suivi-benova" style="background:#fff;padding:25px 15px;margin:25px auto;border-radius:14px;max-width:650px;text-align:center;color:#111">
-  <h2 style="color:#087b43">SWIVI COLIS OU</h2>
-  <p>Antre nimewo tracking ou pou verifye estati colis ou.</p>
-
-  <input
-    type="text"
-    id="benova-tracking"
-    placeholder="Egzanp: BNV-2026-001"
-    style="width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"
-  >
-
-  <button
-    onclick="benovaSwiv()"
-    style="background:#087b43;color:white;padding:13px 25px;border:0;border-radius:8px;margin-top:12px"
-  >
-    Verifye colis mwen
-  </button>
-
-  <div id="benova-repons" style="margin-top:18px;font-weight:bold"></div>
-</section>
-
 <script>
 async function benovaSwiv() {
   const tracking = document.getElementById("benova-tracking").value.trim();
