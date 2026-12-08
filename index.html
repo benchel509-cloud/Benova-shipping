@@ -543,6 +543,234 @@ async function benovaSwiv() {
 }
 </script>
  
+<style>
+#bsPaymentModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,.8);
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.bs-payment-box {
+  max-width: 470px;
+  margin: 25px auto;
+  padding: 22px;
+  background: white;
+  color: #171717;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.bs-open-btn {
+  width: 100%;
+  background: #16833b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.bs-payment-box h2 {
+  color: #16833b;
+  text-align: center;
+}
+
+.bs-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 2px solid #16833b;
+  border-radius: 12px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.bs-choice input {
+  width: 20px;
+  height: 20px;
+}
+
+.bs-deposit-info {
+  background: #eaf7ed;
+  color: #12652e;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 15px 0;
+  line-height: 1.8;
+}
+
+.bs-payment-box input,
+.bs-payment-box select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+}
+
+.bs-label {
+  font-weight: bold;
+}
+
+.bs-close-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bs-rules {
+  background: #f5f5f5;
+  padding: 15px;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+</style>
+
+<button class="bs-open-btn" type="button"
+ onclick="bsOpenPayment()">
+ 💳 MODE PEMAN & MODALITE
+</button>
+
+<div id="bsPaymentModal">
+ <div class="bs-payment-box">
+
+  <h2>BENOVA SHIPPING</h2>
+  <p style="text-align:center">
+   Chwazi metòd ou vle itilize pou fè depo a.
+  </p>
+
+  <h3>💳 Chwazi metòd peman</h3>
+
+  <label class="bs-choice">
+   <input type="radio" name="bsMethod"
+    value="MonCash" onchange="bsSelectPayment()">
+   <span><strong>🟢 MonCash</strong><br>
+   (509) 46938969</span>
+  </label>
+
+  <label class="bs-choice">
+   <input type="radio" name="bsMethod"
+    value="NatCash" onchange="bsSelectPayment()">
+   <span><strong>🔵 NatCash</strong><br>
+   (509) 35641081</span>
+  </label>
+
+  <div class="bs-deposit-info" id="bsDepositInfo">
+   <strong>NON POU DEPO:</strong><br>
+   Benchel Baptiste<br><br>
+   Chwazi MonCash oswa NatCash.
+  </div>
+
+  <h3>📋 Modalite peman</h3>
+
+  <div class="bs-rules">
+   • Kliyan an peye 100% pri pwodwi a davans.<br>
+   • Frè sèvis la se 10%.<br>
+   • Lè koli a rive, kliyan an peye frè livrezon ak frè sèvis la.
+  </div>
+
+  <hr>
+
+  <h3>📤 Konfime depo ou</h3>
+
+  <form id="bsPaymentForm">
+
+   <label class="bs-label">Non moun ki fè transfè a</label>
+   <input type="text" id="bsTransferName"
+    placeholder="Antre non konplè ou" required>
+
+   <label class="bs-label">Nimewo telefòn transfè a</label>
+   <input type="tel" id="bsTransferPhone"
+    placeholder="Antre nimewo telefòn ou" required>
+
+   <label class="bs-label">Montan ou depoze</label>
+   <input type="number" id="bsTransferAmount"
+    placeholder="Montan an" min="1" step="0.01" required>
+
+   <label class="bs-label">Foto prèv peman</label>
+   <input type="file" id="bsPaymentProof"
+    accept="image/*" required>
+
+   <button class="bs-open-btn" type="submit">
+    VOYE PRÈV PEMAN
+   </button>
+
+  </form>
+
+  <button class="bs-close-btn" type="button"
+   onclick="bsClosePayment()">
+   ✕ FÈMEN
+  </button>
+
+ </div>
+</div>
+
+<script>
+function bsOpenPayment() {
+ document.getElementById("bsPaymentModal").style.display = "block";
+}
+
+function bsClosePayment() {
+ document.getElementById("bsPaymentModal").style.display = "none";
+}
+
+function bsSelectPayment() {
+ const selected = document.querySelector(
+  'input[name="bsMethod"]:checked'
+ );
+
+ const info = document.getElementById("bsDepositInfo");
+
+ if (!selected) return;
+
+ if (selected.value === "MonCash") {
+  info.innerHTML =
+   "<strong>🟢 MONCASH</strong><br>" +
+   "Nimewo: (509) 46938969<br>" +
+   "<strong>Sou non: Benchel Baptiste</strong>";
+ } else {
+  info.innerHTML =
+   "<strong>🔵 NATCASH</strong><br>" +
+   "Nimewo: (509) 35641081<br>" +
+   "<strong>Sou non: Benchel Baptiste</strong>";
+ }
+}
+
+document.getElementById("bsPaymentForm").addEventListener(
+ "submit", function(e) {
+  e.preventDefault();
+
+  const method = document.querySelector(
+   'input[name="bsMethod"]:checked'
+  );
+
+  if (!method) {
+   alert("Tanpri chwazi MonCash oswa NatCash.");
+   return;
+  }
+
+  alert("Fòm nan pare, men sistèm voye ak anrejistre prèv peman an poko konekte. Pa fèmen paj la san nou pa konekte l.");
+ }
+);
+</script>
+
+ 
 <a href="admin.html" style="
   position:fixed;
   bottom:12px;
@@ -555,185 +783,7 @@ async function benovaSwiv() {
 ">
   🔒 Admin
 </a>
- 
-<style>
-#paymentModal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.75);
-  z-index:99999;
-  padding:15px;
-  overflow-y:auto;
-}
-.payment-card {
-  background:white;
-  color:#111;
-  max-width:480px;
-  margin:30px auto;
-  padding:22px;
-  border-radius:18px;
-  position:relative;
-}
-.payment-card h2 {
-  color:#16833b;
-  text-align:center;
-}
-.payment-card input,
-.payment-card select {
-  width:100%;
-  padding:12px;
-  margin:8px 0 15px;
-  border:1px solid #ccc;
-  border-radius:9px;
-  box-sizing:border-box;
-}
-.pay-option {
-  display:flex;
-  gap:10px;
-  margin:12px 0;
-  padding:15px;
-  border:2px solid #16833b;
-  border-radius:12px;
-  align-items:center;
-}
-.pay-option input {
-  width:auto;
-  margin:0;
-}
-#depositNumber {
-  background:#e9f7ed;
-  padding:14px;
-  border-radius:10px;
-  font-weight:bold;
-  color:#16833b;
-  text-align:center;
-  margin:12px 0;
-}
-.payment-btn {
-  width:100%;
-  padding:15px;
-  background:#16833b;
-  color:white;
-  border:0;
-  border-radius:10px;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-}
-.close-payment {
-  display:block;
-  margin-top:12px;
-  width:100%;
-  padding:13px;
-  background:#222;
-  color:white;
-  border:0;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-}
-</style>
 
-<button class="payment-btn" onclick="openPayment()">
-  💳 MODE PEMAN & MODALITE
-</button>
-
-<div id="paymentModal">
-  <div class="payment-card">
-
-    <h2>BENOVA SHIPPING</h2>
-    <h3 style="text-align:center">💳 Chwazi metòd peman ou</h3>
-
-    <label class="pay-option">
-      <input type="radio" name="paymentMethod"
-        value="MonCash" onchange="selectPayment()">
-      <span><strong>MonCash</strong><br>
-      (509) 46938969</span>
-    </label>
-
-    <label class="pay-option">
-      <input type="radio" name="paymentMethod"
-        value="NatCash" onchange="selectPayment()">
-      <span><strong>NatCash</strong><br>
-      (509) 35641081</span>
-    </label>
-
-    <div id="depositNumber">
-      Chwazi MonCash oswa NatCash
-    </div>
-
-    <h3>📋 Modalite peman</h3>
-    <ul>
-      <li>Ou peye 100% pri pwodwi a davans.</li>
-      <li>Frè sèvis la se 10%.</li>
-      <li>Lè koli a rive, ou peye frè livrezon ak frè sèvis la.</li>
-    </ul>
-
-    <hr>
-
-    <h3>📤 Enfòmasyon transfè</h3>
-
-    <form id="paymentForm">
-      <label>Non moun ki fè transfè a</label>
-      <input type="text" id="transferName"
-        placeholder="Non konplè" required>
-
-      <label>Nimewo telefòn transfè a</label>
-      <input type="tel" id="transferPhone"
-        placeholder="Nimewo telefòn" required>
-
-      <label>Montan ou depoze</label>
-      <input type="number" id="transferAmount"
-        placeholder="Montan an" required>
-
-      <label>Foto prèv peman</label>
-      <input type="file" id="paymentProof"
-        accept="image/*" required>
-
-      <button class="payment-btn" type="submit">
-        VOYE PRÈV PEMAN
-      </button>
-    </form>
-
-    <button class="close-payment"
-      onclick="closePayment()">
-      ✕ FÈMEN
-    </button>
-
-  </div>
-</div>
-
-<script>
-function openPayment() {
-  document.getElementById("paymentModal").style.display = "block";
-}
-
-function closePayment() {
-  document.getElementById("paymentModal").style.display = "none";
-}
-
-function selectPayment() {
-  const selected = document.querySelector(
-    'input[name="paymentMethod"]:checked'
-  );
-
-  const number = document.getElementById("depositNumber");
-
-  if (selected.value === "MonCash") {
-    number.innerHTML = "MONCASH: (509) 46938969";
-  } else {
-    number.innerHTML = "NATCASH: (509) 35641081";
-  }
-}
-
-document.getElementById("paymentForm").addEventListener(
-  "submit", function(e) {
-    e.preventDefault();
-    alert("Enfòmasyon yo pare. Nou bezwen konekte sistèm resepsyon peman an pou voye prèv la.");
-  }
-);
 </script>
- 
 </body>
 </html>
