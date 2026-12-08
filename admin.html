@@ -1,1 +1,290 @@
 
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Benova Shipping</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      background: #f1f6f2;
+      font-family: Arial, sans-serif;
+      color: #111;
+    }
+    .container {
+      max-width: 700px;
+      margin: 35px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 18px #0001;
+    }
+    h1, h2 { color: #087b43; }
+    input, button, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, select { border: 1px solid #ccc; }
+    button {
+      background: #087b43;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    .item {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+    .hidden { display: none; }
+    img { max-width: 100%; margin-top: 10px; }
+    #message { color: #087b43; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BENOVA SHIPPING</h1>
+    <h2>Espas Administratè</h2>
+
+    <div id="login">
+      <h3>Konekte administratè</h3>
+      <input id="email" type="email" placeholder="Imèl administratè">
+      <input id="password" type="password" placeholder="Modpas">
+      <button onclick="loginAdmin()">Konekte</button>
+    </div>
+
+    <p id="message"></p>
+
+    <div id="dashboard" class="hidden">
+      <h2>Tablo administrasyon</h2>
+      <button onclick="loadColis()">Gade colis kliyan yo</button>
+      <button onclick="loadPayments()">Gade prèv peman yo</button>
+      <div id="results"></div>
+      <button onclick="logout()">Dekonekte</button>
+    </div>
+  </div>
+
+<script>
+const URL = "https://vvcrgwegpdghabniaccb.supabase.co";
+const KEY = "sb_publishable_rKIgi9TSzU_spu2otLleGg_vVLdO7eS";
+let token = "";
+
+function headers() {
+  return {
+    apikey: KEY,
+    Authorization: "Bearer " + token,
+    "Content-Type": "application/json"
+  };
+}
+
+async function loginAdmin() {
+  const message = document.getElementById("message");
+  message.textContent = "N ap verifye kont ou...";
+
+  try {
+    const response = await fetch(
+      URL + "/auth/v1/token?grant_type=password",
+      {
+        method: "POST",
+        headers: {
+          apikey: KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value
+        })
+      }
+    );
+
+    const user = await response.json();
+    if (!response.ok) throw new Error("Imèl oswa modpas pa kòrèk.");
+
+    token = user.access_token;
+
+    const check = await fetch(
+      URL + "/rest/v1/admin_users?select=user_id&user_id=eq." + user.user.id,
+      { headers: headers() }
+    );
+
+    const admins = await check.json();
+
+    if (!check.ok || !admins.length) {
+      token = "";
+      throw new Error("Kont sa a pa gen dwa administratè.");
+    }
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    message.textContent = "Byenveni nan administrasyon Benova!";
+    loadColis();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function loadColis() {
+  const results = document.getElementById("results");
+  results.textContent = "N ap chèche colis yo...";
+
+  try {
+    const response = await fetch(
+      URL + "/rest/v1/colis?select=*&order=created_at.desc",
+      { headers: headers() }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error("Nou pa kapab chaje colis yo.");
+
+    results.innerHTML = "<h2>Colis kliyan yo</h2>";
+
+    data.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const title = document.createElement("h3");
+      title.textContent = c.nom_client || "Kliyan";
+      item.appendChild(title);
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Telefòn: " + (c.telephone || "") +
+        " | Tracking: " + (c.numero_tracking || "") +
+        " | Sit: " + (c.site_achat || "") +
+        " | Livrezon: " + (c.mode_livraison || "");
+      item.appendChild(details);
+
+      const select = document.createElement("select");
+      [
+        "Resevwa nan depo",
+        "An transpò",
+        "Rive an Ayiti",
+        "Disponib pou kliyan",
+        "Livre"
+      ].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        if (status === c.statut) option.selected = true;
+        select.appendChild(option);
+      });
+
+      const button = document.createElement("button");
+      button.textContent = "Mete estati ajou";
+      button.onclick = () => updateColis(c.id, select.value);
+
+      item.appendChild(select);
+      item.appendChild(button);
+      results.appendChild(item);
+    });
+
+    if (!data.length) results.textContent = "Pa gen colis pou kounye a.";
+
+  } catch (error) {
+    results.textContent = error.message;
+  }
+}
+
+async function updateColis(id, status) {
+  const response = await fetch(
+    URL + "/rest/v1/colis?id=eq." + id,
+    {
+      method: "PATCH",
+      headers: { ...headers(), Prefer: "return=minimal" },
+      body: JSON.stringify({ statut: status })
+    }
+  );
+
+  if (response.ok) {
+    alert("Estati colis la mete ajou!");
+    loadColis();
+  } else {
+    alert("Nou pa kapab chanje estati a.");
+  }
+}
+
+async function loadPayments() {
+  const results = document.getElementById("results");
+  results.textContent = "N ap chèche prèv peman yo...";
+
+  try {
+    const response = await fetch(
+      URL + "/rest/v1/preuves_paiement?select=*&order=created_at.desc",
+      { headers: headers() }
+    );
+    const data = await response.json();
+    if (!response.ok) throw new Error("Nou pa kapab chaje prèv peman yo.");
+
+    results.innerHTML = "<h2>Prèv peman kliyan yo</h2>";
+
+    for (const p of data) {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const info = document.createElement("p");
+      info.textContent =
+        "Non: " + p.nom_transfere +
+        " | Telefòn: " + p.telephone_transfere +
+        " | Metòd: " + p.methode +
+        " | Estati: " + p.statut;
+      item.appendChild(info);
+
+      const button = document.createElement("button");
+      button.textContent = "Wè foto prèv peman";
+      button.onclick = async () => {
+        const signed = await fetch(
+          URL + "/storage/v1/object/sign/payment-proofs/" +
+          p.chemin_preuve.split("/").map(encodeURIComponent).join("/") ,
+          {
+            method: "POST",
+            headers: headers(),
+            body: JSON.stringify({ expiresIn: 300 })
+          }
+        );
+
+        const result = await signed.json();
+
+        if (!signed.ok) {
+          alert("Nou pa kapab ouvri foto a.");
+          return;
+        }
+
+        let imageUrl = result.signedURL;
+        if (imageUrl.startsWith("/")) imageUrl = URL + "/storage/v1" + imageUrl;
+
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "Prèv peman kliyan";
+        item.appendChild(img);
+      };
+
+      item.appendChild(button);
+      results.appendChild(item);
+    }
+
+    if (!data.length) results.textContent = "Pa gen prèv peman pou kounye a.";
+
+  } catch (error) {
+    results.textContent = error.message;
+  }
+}
+
+function logout() {
+  token = "";
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
+  document.getElementById("message").textContent = "Ou dekonekte.";
+}
+</script>
+</body>
+</html>
+
