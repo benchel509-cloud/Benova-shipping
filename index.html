@@ -40,6 +40,39 @@
 
 <head>
  
+<!-- ESPAS KONT KLIYAN BENOVA -->
+<div id="bsCustomerArea" hidden style="max-width:420px;margin:15px auto;padding:18px;background:white;border:1px solid #159447;border-radius:14px">
+
+  <h3 style="color:#087a35;text-align:center">Kont Kliyan Benova</h3>
+
+  <div id="bsRegisterForm">
+    <h4>Kreye kont</h4>
+    <input id="bsName" placeholder="Non konplè">
+    <input id="bsPhone" placeholder="Telefòn">
+    <input id="bsRegisterEmail" type="email" placeholder="Imèl">
+    <input id="bsRegisterPassword" type="password" placeholder="Modpas (omwen 6 karaktè)">
+    <button type="button" onclick="bsRegister()">Kreye kont mwen</button>
+  </div>
+
+  <div id="bsLoginForm" hidden>
+    <h4>Konekte</h4>
+    <input id="bsLoginEmail" type="email" placeholder="Imèl">
+    <input id="bsLoginPassword" type="password" placeholder="Modpas">
+    <button type="button" onclick="bsCustomerLogin()">Konekte</button>
+    <button type="button" onclick="bsForgotPassword()">Bliye modpas?</button>
+  </div>
+
+  <div id="bsCustomerDashboard" hidden>
+    <h4>Byenveni!</h4>
+    <p id="bsCustomerInfo"></p>
+    <button type="button" onclick="bsCustomerLogout()">Dekonekte</button>
+  </div>
+
+  <p id="bsCustomerMessage"></p>
+  <button type="button" onclick="document.getElementById('bsCustomerArea').hidden=true">Fèmen</button>
+</div>
+ 
+ 
 <button class="bs-account-btn" type="button"
 onclick="document.getElementById('bsAccountMenu').hidden =
 !document.getElementById('bsAccountMenu').hidden">
