@@ -117,6 +117,164 @@ footer span{color:#4ce77f}
 }
 
 </style>
+ 
+<script>
+let bsCustomerToken = "";
+let bsCustomerUser = null;
+
+function bsShowLogin() {
+  document.getElementById("bsCustomerArea").hidden = false;
+  document.getElementById("bsRegisterForm").hidden = true;
+  document.getElementById("bsLoginForm").hidden = false;
+  document.getElementById("bsCustomerDashboard").hidden = true;
+  document.getElementById("bsCustomerMessage").textContent = "";
+}
+
+function bsShowRegister() {
+  document.getElementById("bsCustomerArea").hidden = false;
+  document.getElementById("bsRegisterForm").hidden = false;
+  document.getElementById("bsLoginForm").hidden = true;
+  document.getElementById("bsCustomerDashboard").hidden = true;
+  document.getElementById("bsCustomerMessage").textContent = "";
+}
+
+async function bsRegister() {
+  const msg = document.getElementById("bsCustomerMessage");
+  const nom = document.getElementById("bsName").value.trim();
+  const tel = document.getElementById("bsPhone").value.trim();
+  const email = document.getElementById("bsRegisterEmail").value.trim();
+  const password = document.getElementById("bsRegisterPassword").value;
+
+  if (!nom || !tel || !email || password.length < 6) {
+    msg.textContent = "Ranpli tout chan yo. Modpas la dwe gen omwen 6 karaktè.";
+    return;
+  }
+
+  msg.textContent = "N ap kreye kont ou...";
+
+  try {
+    const r = await fetch(BNV_URL + "/auth/v1/signup", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: BNV_KEY
+      },
+      body: JSON.stringify({
+        email,
+        password,
+        data: {
+          nom_complet: nom,
+          telephone: tel
+        }
+      })
+    });
+
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.msg || data.message || data.error_description || "Enskripsyon echwe.");
+
+    if (data.session) {
+      bsCustomerToken = data.session.access_token;
+      bsCustomerUser = data.user;
+      bsOpenDashboard();
+    } else {
+      msg.textContent = "Kont la kreye! Verifye imèl ou pou konfime kont lan, apre sa konekte.";
+      bsShowLogin();
+      msg.textContent = "Kont la kreye! Verifye imèl ou pou konfime kont lan.";
+    }
+  } catch (e) {
+    msg.textContent = "Erè: " + e.message;
+  }
+}
+
+async function bsCustomerLogin() {
+  const msg = document.getElementById("bsCustomerMessage");
+  const email = document.getElementById("bsLoginEmail").value.trim();
+  const password = document.getElementById("bsLoginPassword").value;
+
+  msg.textContent = "Koneksyon an ap fèt...";
+
+  try {
+    const r = await fetch(BNV_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: BNV_KEY
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.msg || data.message || "Imèl oswa modpas pa bon.");
+
+    bsCustomerToken = data.access_token;
+    bsCustomerUser = data.user;
+    bsOpenDashboard();
+  } catch (e) {
+    msg.textContent = "Erè: " + e.message;
+  }
+}
+
+function bsOpenDashboard() {
+  document.getElementById("bsRegisterForm").hidden = true;
+  document.getElementById("bsLoginForm").hidden = true;
+  document.getElementById("bsCustomerDashboard").hidden = false;
+  document.getElementById("bsCustomerInfo").textContent =
+    "Ou konekte ak: " + (bsCustomerUser.email || "");
+  document.getElementById("bsCustomerMessage").textContent =
+    "Byenveni sou Benova Shipping!";
+}
+
+async function bsForgotPassword() {
+  const msg = document.getElementById("bsCustomerMessage");
+  const email = document.getElementById("bsLoginEmail").value.trim();
+
+  if (!email) {
+    msg.textContent = "Antre imèl ou anvan.";
+    return;
+  }
+
+  try {
+    const r = await fetch(BNV_URL + "/auth/v1/recover", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: BNV_KEY
+      },
+      body: JSON.stringify({ email })
+    });
+
+    if (!r.ok) {
+      const data = await r.json();
+      throw new Error(data.message || "Nou pa kapab voye lyen an.");
+    }
+
+    msg.textContent = "Si imèl la anrejistre, w ap resevwa yon lyen pou chanje modpas ou.";
+  } catch (e) {
+    msg.textContent = "Erè: " + e.message;
+  }
+}
+
+async function bsCustomerLogout() {
+  try {
+    await fetch(BNV_URL + "/auth/v1/logout", {
+      method: "POST",
+      headers: {
+        apikey: BNV_KEY,
+        Authorization: "Bearer " + bsCustomerToken
+      }
+    });
+  } catch (e) {
+    // Fèmen sesyon lokal la menm si demann lan echwe.
+  }
+
+  bsCustomerToken = "";
+  bsCustomerUser = null;
+  document.getElementById("bsCustomerDashboard").hidden = true;
+  document.getElementById("bsCustomerArea").hidden = true;
+  bsShowLogin();
+}
+</script>
+
 </head>
 <body>
 
