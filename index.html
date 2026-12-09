@@ -91,6 +91,66 @@ nav{justify-content:center}
 }
 </style>
 </head>
+  
+<!-- ESPAS KONT KLIYAN BENOVA -->
+<div id="bsCustomerArea" hidden>
+
+  <h3>Kont Kliyan Benova</h3>
+
+  <!-- FÒM KREYE KONT -->
+  <div id="bsRegisterForm">
+    <h4>Kreye kont</h4>
+
+    <input id="bsName" type="text" placeholder="Non konplè">
+
+    <input id="bsPhone" type="tel" placeholder="Telefòn">
+
+    <input id="bsRegisterEmail" type="email" placeholder="Imèl">
+
+    <input id="bsRegisterPassword" type="password" placeholder="Modpas (omwen 6 karaktè)">
+
+    <button type="button" onclick="bsRegister()">
+      Kreye kont mwen
+    </button>
+  </div>
+
+  <!-- FÒM KONEKSYON -->
+  <div id="bsLoginForm" hidden>
+    <h4>Konekte</h4>
+
+    <input id="bsLoginEmail" type="email" placeholder="Imèl">
+
+    <input id="bsLoginPassword" type="password" placeholder="Modpas">
+
+    <button type="button" onclick="bsCustomerLogin()">
+      Konekte
+    </button>
+
+    <button type="button" onclick="bsForgotPassword()">
+      Bliye modpas?
+    </button>
+  </div>
+
+  <!-- ESPAS KLIYAN KONEKTE -->
+  <div id="bsCustomerDashboard" hidden>
+    <h4>Byenveni!</h4>
+
+    <p id="bsCustomerInfo"></p>
+
+    <button type="button" onclick="bsCustomerLogout()">
+      Dekonekte
+    </button>
+  </div>
+
+  <p id="bsCustomerMessage"></p>
+
+  <button type="button"
+    onclick="document.getElementById('bsCustomerArea').hidden=true">
+    Fèmen
+  </button>
+
+</div>
+  
 
 <body>
 
