@@ -512,7 +512,7 @@ async function benovaLoad() {
       const btn = document.createElement("button");
       btn.textContent = "Sove nouvo estati";
       btn.style.cssText = "background:#087b43;color:white;padding:10px;border:0;border-radius:7px";
-      btn.onclick = () => benovaUpdate(c.id, select.value);
+      btn.onclick = () => benovaUpdate(c, select.value);
       card.appendChild(select);
       card.appendChild(btn);
       area.appendChild(card);
