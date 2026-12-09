@@ -79,16 +79,10 @@ onclick="document.getElementById('bsAccountMenu').hidden =
   👤 Kont Kliyan
 </button>
 
-<div id="bsAccountMenu" hidden>
-  <button type="button" onclick="bsShowLogin()">
-    Konekte
-  </button>
-  <button type="button" onclick="bsShowRegister()">
-    Kreye kont
-  </button>
-</div>
- 
- 
+<button type="button" onclick="bsShowRegister(); document.getElementById('bsCustomerArea').scrollIntoView({behavior:'smooth',block:'center'});">
+  Kreye kont
+</button>
+
 <div style="display:flex;align-items:center;gap:12px;">
   <img src="a_clean_high_resolution_cutout_png_style_promotio.png"
        alt="Benova Shipping"
