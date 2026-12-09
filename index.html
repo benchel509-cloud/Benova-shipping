@@ -93,15 +93,22 @@ nav{justify-content:center}
 </head>
   
 <!-- ESPAS KONT KLIYAN BENOVA -->
-<div id="bsCustomerArea" hidden>
 
-  <h3>Kont Kliyan Benova</h3>
+<button class="bs-account-btn" type="button"
+onclick="document.getElementById('bsAccountMenu').hidden = !document.getElementById('bsAccountMenu').hidden">
+  👤 Kont Kliyan
+</button>
 
-  <!-- FÒM KREYE KONT -->
-  <div id="bsRegisterForm">
-    <h4>Kreye kont</h4>
+<div id="bsAccountMenu" hidden>
+  <button type="button" onclick="bsShowLogin()">
+    Konekte
+  </button>
 
-    <input id="bsName" type="text" placeholder="Non konplè">
+  <button type="button" onclick="bsShowRegister()">
+    Kreye kont
+  </button>
+</div>
+
 
     <input id="bsPhone" type="tel" placeholder="Telefòn">
 
