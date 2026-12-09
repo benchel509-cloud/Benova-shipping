@@ -522,25 +522,68 @@ async function benovaLoad() {
   }
 }
 
-async function benovaUpdate(id, statut) {
+
+async function benovaUpdate(colis, statut) {
+  if (statut === colis.statut) {
+    alert("Estati sa a deja anrejistre.");
+    return;
+  }
+
+  let telephone = String(colis.telephone || "").replace(/\D/g, "");
+
+  if (telephone.length === 8) {
+    telephone = "509" + telephone;
+  }
+
+  const whatsappTab =
+    telephone.length >= 11
+      ? window.open("about:blank", "_blank")
+      : null;
+
   try {
-    const r = await fetch(BNV_URL + "/rest/v1/colis?id=eq." + encodeURIComponent(id), {
-      method: "PATCH",
-      headers: {
-        apikey: BNV_KEY,
-        Authorization: "Bearer " + bnvToken,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify({ statut })
-    });
+    const r = await fetch(
+      BNV_URL + "/rest/v1/colis?id=eq." +
+      encodeURIComponent(colis.id),
+      {
+        method: "PATCH",
+        headers: {
+          apikey: BNV_KEY,
+          Authorization: "Bearer " + bnvToken,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ statut })
+      }
+    );
+
     if (!r.ok) throw new Error(await r.text());
-    alert("Estati colis la mete ajou!");
+
+    const mesaj =
+      "Bonjou " + (colis.nom_client || "") + " !\n\n" +
+      "Benova Shipping ap enfòme w sou koli ou.\n\n" +
+      "Tracking: " + (colis.numero_tracking || "") + "\n" +
+      "Nouvo estati: " + statut + "\n\n" +
+      "Mèsi paske ou fè Benova Shipping konfyans!";
+
+    if (whatsappTab) {
+      whatsappTab.location.href =
+        "https://wa.me/" + telephone +
+        "?text=" + encodeURIComponent(mesaj);
+    } else {
+      alert(
+        "Estati koli a mete ajou!\n" +
+        "Nimewo kliyan an pa disponib oswa navigatè a bloke WhatsApp."
+      );
+    }
+
     benovaLoad();
+
   } catch (e) {
+    if (whatsappTab) whatsappTab.close();
     alert("Erè pandan mizajou: " + e.message);
   }
 }
+
 
 function benovaLogout() {
   bnvToken = "";
