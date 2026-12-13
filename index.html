@@ -69,56 +69,24 @@ font-size:16px;
 
 #bsCustomerArea{
 width:92%;
-max-width:420px;
-margin:20px auto;
-padding:22px;
-background:white;
-border:1px solid #159447;
-border-radius:16px;
-box-shadow:0 5px 18px rgba(0,0,0,.10);
-}
-#bsCustomerArea h3{color:#087a35;text-align:center;margin-bottom:18px}
-#bsCustomerArea h4{margin-bottom:12px;color:#222}
-#bsCustomerArea input{
-display:block;width:100%;padding:13px;margin:10px 0;
-border:1px solid #ccc;border-radius:9px;font-size:15px;
-}
-#bsCustomerArea button{
-width:100%;padding:12px;margin-top:10px;border:none;
-border-radius:9px;background:#087a35;color:white;
-font-size:15px;font-weight:bold;
-}
+<header>
+  <div class="brand">
+    <img src="benova_shipping_logo_final_transparent.png" alt="Benova Shipping Logo">
+  </div>
 
-@media(max-width:650px){
-header{justify-content:center}
-nav{justify-content:center}
-.hero{min-height:510px;padding:55px 7%}
-.trackform{flex-direction:column}
-}
-  .bs-account-btn{
-  background:#087a35;
-  color:white;
-  border:0;
-  padding:12px 18px;
-  border-radius:25px;
-  font-weight:bold;
-  cursor:pointer;
-}
-#bsAccountMenu{
-  background:white;
-  padding:10px;
-  border-radius:10px;
-}
-#bsAccountMenu button{
-  display:block;
-  padding:10px;
-  width:100%;
-  border:0;
-  background:#087a35;
-  color:white;
-  margin:5px 0;
-  border-radius:7px;
-                  }
+  <nav>
+    <a href="#home" data-ht="Akèy" data-fr="Accueil" data-en="Home">Akèy</a>
+    <a href="#services" data-ht="Sèvis" data-fr="Services" data-en="Services">Sèvis</a>
+    <a href="#tracking" data-ht="Swiv pakè" data-fr="Suivi colis" data-en="Track parcel">Swiv pakè</a>
+    <a href="#contact" data-ht="Kontak" data-fr="Contact" data-en="Contact">Kontak</a>
+  </nav>
+
+  <div class="languages">
+    <button onclick="setLang('ht')">Kreyòl</button>
+    <button onclick="setLang('fr')">FR</button>
+    <button onclick="setLang('en')">EN</button>
+  </div>
+</header>
 </style>
 </head>
   
