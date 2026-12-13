@@ -646,6 +646,15 @@ Detay: ${done.deskripsyon_colis}`;
     bouton.textContent = "Voye demann";
   }
 }
+  function bsRequireLoginForParcel(event) {
+  if (!bsCustomerToken) {
+    event.preventDefault();
+    alert("Tanpri konekte sou kont Benova ou anvan ou voye enfòmasyon colis la.");
+    bsShowLogin();
+    return false;
+  }
+  return envoyerColis(event);
+}
 
 </script>
 
