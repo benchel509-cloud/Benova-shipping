@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087b32">
+  <meta name="description" content="Benova Shipping achte pou ou, resevwa koli ou epi ede ou jwenn yo an Ayiti.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Benova Shipping | Achte ak resevwa koli">
+  <meta property="og:description" content="Nou achte pou ou, resevwa koli ou ak swen, epi ede ou jwenn yo an Ayiti.">
+  <meta property="og:type" content="website">
+  <title>Benova Shipping | Achte ak resevwa koli</title>
+  <style>
+    :root{--green:#159b45;--green-dark:#087b32;--dark:#061b0e;--ink:#101b14;--muted:#637269;--pale:#e8f5eb}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,sans-serif;background:#f4f7f4;color:var(--ink);line-height:1.55}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    [hidden]{display:none!important}
+    .slogan-top{text-align:center;background:linear-gradient(90deg,var(--green-dark),var(--green));color:#fff;font-weight:700;padding:11px 8px}
+    .bs-topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:#fff}
+    .bs-account-btn{width:auto;min-width:44px;min-height:42px;padding:8px 14px;border:0;border-radius:25px;background:var(--green);color:#fff;font-weight:700}
+    .bs-language select{padding:9px 13px;border:1px solid var(--green);border-radius:20px;background:#fff;color:var(--green-dark);font-weight:700}
+    .bs-brand-row{display:flex;justify-content:center;align-items:center;min-height:150px;padding:10px;background:#fff}
+    .bs-logo{display:block;width:230px;max-width:58%;height:auto;object-fit:contain}
+    .bs-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;min-height:68px;padding:14px 12px 14px 150px;background:#fff;border-bottom:4px solid var(--green);z-index:2}
+    .bs-lady{position:absolute;left:4%;bottom:-4px;width:145px;height:165px;object-fit:contain;object-position:bottom;z-index:3;pointer-events:none}
+    .bs-nav a{color:#111;text-decoration:none;font-size:15px;font-weight:700}
+    .bs-nav a:hover{color:var(--green)}
+    .bs-nav a:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
+    button:disabled{opacity:.65;cursor:wait}
+    .status-note{font-size:13px;color:#5b675f;margin-top:8px}
+    .bs-nav .dot{color:var(--green);font-weight:700}
+    .hero{min-height:540px;padding:70px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,25,12,.94),rgba(0,30,15,.58)),url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .hero-content{max-width:660px;color:#fff}
+    .eyebrow{color:#5bec8a;font-weight:700;letter-spacing:2px;margin-bottom:18px}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.08;margin-bottom:20px}
+    h1 span{color:#4ce77f}
+    .hero p{font-size:18px;line-height:1.7;margin-bottom:26px}
+    .mainbtn,.btn{display:inline-block;border:0;background:var(--green);color:#fff;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:700}
+    .section{padding:58px 6%;text-align:center}
+    .section h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
+    .sub{color:var(--muted);line-height:1.65}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px;text-align:center}
+    .card{background:#fff;border-radius:16px;padding:25px 22px;box-shadow:0 5px 20px #102c1712;border:1px solid #e1eee4}
+    .symbol{font-size:40px;margin-bottom:12px}
+    .card h3{margin-bottom:10px;color:var(--green-dark)}
+    .card p{color:#5b675f;line-height:1.6}
+    .btn{margin:9px 0 0}
+    .btn.secondary{background:#26332a}
+    .form-panel{display:none;margin-top:18px;padding:17px;background:#f8fcf9;border:1px solid #d6eadb;border-radius:12px;text-align:left}
+    .form-panel h3{text-align:center;margin-bottom:12px}
+    .field{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ccd7ce;border-radius:8px;background:#fff}
+    textarea.field{min-height:90px;resize:vertical}
+    .address-box{background:#f0fdf4;border:2px solid var(--green);border-radius:14px;padding:16px;margin:14px 0;color:#123;line-height:1.8}
+    .address-box h4{text-align:center;color:var(--green-dark);margin-bottom:8px}
+    .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px;margin-top:24px}
+    .store{background:#08170e;color:#fff;border-radius:10px;padding:19px 8px;font-weight:700}
+    .green{background:var(--pale)}
+    .tracking{background:#062817;color:#fff}
+    .tracking p{color:#d0e4d6}
+    .trackform{display:flex;max-width:620px;margin:24px auto 0;gap:10px}
+    .trackform input{flex:1;min-width:0;padding:14px;border-radius:8px;border:0}
+    .trackform button{border:0;border-radius:8px;background:#19bd50;color:#fff;padding:13px 18px;font-weight:700}
+    #trackMessage{margin-top:15px;white-space:pre-line}
+    .delivery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+    .delivery>div{background:#fff;border-radius:12px;padding:23px}
+    footer{background:#030e08;color:#fff;text-align:center;padding:30px 15px;line-height:2}
+    footer span{color:#4ce77f}
+    #bsCustomerArea{width:92%;max-width:440px;margin:16px auto;padding:20px;background:#fff;border:1px solid var(--green);border-radius:16px;box-shadow:0 5px 18px #0001}
+    #bsCustomerArea h3{color:var(--green-dark);text-align:center;margin-bottom:15px}
+    #bsCustomerArea h4{margin:10px 0;color:#222}
+    #bsCustomerArea input{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:8px}
+    #bsCustomerArea button{width:100%;padding:11px;margin-top:9px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:700}
+    #bsCustomerArea button.close{background:#27312a}
+    #bsCustomerMessage{margin-top:12px;color:var(--green-dark);overflow-wrap:anywhere}
+    .bs-admin-close{display:block;margin:0 0 16px auto;padding:10px 16px;background:#26332a;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer}
+    #benova-admin{background:#f1f5f2;padding:20px;margin:25px auto;border-radius:14px;color:#111;max-width:900px;width:94%}
+    #benova-admin input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px}
+    .admin-card{background:#fff;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}
+    .admin-card select{width:100%;padding:10px;margin:9px 0;border:1px solid #ccc;border-radius:7px}
+    .admin-card button,.admin-action{background:var(--green-dark);color:#fff;padding:10px 14px;border:0;border-radius:7px;font-weight:700}
+    #bsPaymentModal{display:none;position:fixed;inset:0;z-index:99999;background:#000c;padding:15px;overflow-y:auto}
+    .bs-payment-box{max-width:470px;margin:20px auto;padding:22px;background:#fff;color:#171717;border-radius:20px;box-shadow:0 10px 35px #0005}
+    .bs-payment-box h2{color:var(--green-dark);text-align:center}
+    .bs-payment-box h3{margin:17px 0 8px}
+    .bs-choice{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--green);border-radius:12px;margin:10px 0;cursor:pointer}
+    .bs-choice input{width:20px;height:20px}
+    .bs-deposit-info{background:#eaf7ed;color:#12652e;padding:14px;border-radius:12px;text-align:center;margin:14px 0;line-height:1.8}
+    .bs-payment-box input[type=text],.bs-payment-box input[type=tel],.bs-payment-box input[type=number],.bs-payment-box input[type=file]{display:block;width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:8px}
+    .bs-label{font-weight:700}
+    .bs-rules{background:#f5f5f5;padding:14px;border-radius:12px;line-height:1.8}
+    .bs-close-btn{width:100%;margin-top:12px;padding:13px;background:#222;color:#fff;border:0;border-radius:10px;font-weight:700}
+    .whatsapp-float{position:fixed;bottom:18px;right:15px;background:#159447;color:#fff;padding:13px 17px;border-radius:40px;text-decoration:none;font-weight:700;z-index:9998;box-shadow:0 3px 12px #0003}
+    .admin-link{position:fixed;bottom:10px;left:10px;color:#777;font-size:11px;text-decoration:none;opacity:.65;z-index:9997}
+    @media(max-width:600px){.bs-brand-row{min-height:120px}.bs-logo{width:190px;max-width:61%}.bs-nav{gap:9px;min-height:66px;padding:12px 8px 12px 105px}.bs-lady{width:112px;height:138px;left:0;bottom:-4px}.bs-nav a{font-size:14px}.hero{min-height:480px;padding:48px 7%}.hero p{font-size:16px}.section{padding:45px 5%}.trackform{flex-direction:column}.trackform button{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="slogan-top">Nou achte pou ou, nou resevwa koli ou ak swen!</div>
+
+  <div class="bs-topbar">
+    <button class="bs-account-btn" type="button" onclick="bsShowLogin()" aria-label="Louvri kont kliyan">👤 Kont Kliyan</button>
+    <div class="bs-language">
+      <select aria-label="Chwazi lang" onchange="setLang(this.value)">
+        <option value="ht">Kreyòl</option><option value="fr">Français</option><option value="en">English</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bs-brand-row">
+    <img class="bs-logo" src="benova_shipping_logo_final_transparent.png" alt="Benova Shipping Logo" onerror="this.alt='Benova Shipping';this.style.maxWidth='90%';">
+  </div>
+
+  <nav class="bs-nav" aria-label="Meni prensipal">
+    <img class="bs-lady" src="a_clean_high_resolution_cutout_png_style_promotio.png" alt="Anbasadris Benova Shipping" onerror="this.style.display='none'">
+    <a href="#home" data-ht="Akèy" data-fr="Accueil" data-en="Home">Akèy</a><span class="dot">•</span>
+    <a href="#services" data-ht="Sèvis" data-fr="Services" data-en="Services">Sèvis</a><span class="dot">•</span>
+    <a href="#contact" data-ht="Kontak" data-fr="Contact" data-en="Contact">Kontak</a>
+  </nav>
+
+  <section id="bsCustomerArea" hidden>
+    <h3>Kont Kliyan Benova</h3>
+    <div id="bsRegisterForm">
+      <h4>Kreye kont</h4>
+      <input id="bsName" autocomplete="name" placeholder="Non konplè">
+      <input id="bsPhone" type="tel" autocomplete="tel" placeholder="Telefòn">
+      <input id="bsRegisterEmail" type="email" autocomplete="email" placeholder="Imèl">
+      <input id="bsRegisterPassword" type="password" autocomplete="new-password" placeholder="Modpas (omwen 6 karaktè)">
+      <button type="button" onclick="bsRegister()">Kreye kont mwen</button>
+      <button type="button" class="close" onclick="bsShowLogin()">Mwen deja gen kont — Konekte</button>
+    </div>
+    <div id="bsLoginForm" hidden>
+      <h4>Konekte</h4>
+      <input id="bsLoginEmail" type="email" autocomplete="email" placeholder="Imèl">
+      <input id="bsLoginPassword" type="password" autocomplete="current-password" placeholder="Modpas">
+      <button type="button" onclick="bsCustomerLogin()">Konekte</button>
+      <button type="button" class="close" onclick="bsForgotPassword()">Bliye modpas?</button>
+      <button type="button" class="close" onclick="bsShowRegister()">Kreye yon nouvo kont</button>
+    </div>
+    <div id="bsCustomerDashboard" hidden>
+      <h4>Byenveni!</h4><p id="bsCustomerInfo"></p>
+      <button type="button" onclick="bsCustomerLogout()">Dekonekte</button>
+    </div>
+    <p id="bsCustomerMessage" role="status" aria-live="polite"></p>
+    <button type="button" class="close" onclick="document.getElementById('bsCustomerArea').hidden=true">✕ Fèmen</button>
+  </section>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">ACHAT ENTÈNASYONAL • LIVREZON AN AYITI</div>
+        <h1>BENOVA <span>SHIPPING</span><br><span id="headline">N ap achte epi resevwa koli pou ou.</span></h1>
+        <p id="intro">Ou chwazi pwodwi ou sou sit entènasyonal yo. Nou achte li pou ou, resevwa koli ou epi ede ou jwenn li an Ayiti.</p>
+        <a href="#services" class="mainbtn" id="heroBtn">DEKOUVRI SÈVIS NOU</a>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2 id="servicesTitle">De fason nou ka ede ou</h2>
+      <p class="sub" id="servicesSub">Chwazi sèvis ki koresponn ak bezwen ou.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">🛍️</div><h3 id="buyTitle">Achte pou mwen</h3>
+          <p id="buyText">Nou achte pwodwi ou vle yo sou sit entènasyonal yo.</p>
+          <button class="btn" type="button" onclick="togglePanel('achatForm',true)">Achte pou mwen</button>
+          <div id="achatForm" class="form-panel">
+            <h3>Fòm demann acha</h3>
+            <button type="button" class="btn secondary" onclick="togglePanel('achatForm',false)">✕ Fèmen</button>
+            <form onsubmit="envoyerAchat(event)">
+              <input class="field" id="aNom" required placeholder="Non konplè">
+              <input class="field" id="aTel" type="tel" required placeholder="Nimewo WhatsApp">
+              <select class="field" id="aSite" required><option value="SHEIN">SHEIN</option><option value="TEMU">TEMU</option><option value="Amazon">Amazon</option><option value="AliExpress">AliExpress</option><option value="Alibaba">Alibaba</option><option value="Lòt sit">Lòt sit</option></select>
+              <input class="field" id="aLien" type="url" required placeholder="Lyen pwodwi a">
+              <input class="field" id="aPwodwi" required placeholder="Non pwodwi a">
+              <input class="field" id="aPri" type="number" min="0.01" step="0.01" required placeholder="Pri an USD">
+              <input class="field" id="aKantite" type="number" min="1" value="1" required placeholder="Kantite">
+              <input class="field" id="aGwose" placeholder="Gwosè / Koulè">
+              <textarea class="field" id="aNot" placeholder="Nòt espesyal"></textarea>
+              <button class="btn" type="submit">Voye demann mwen sou WhatsApp</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="symbol">📦</div><h3 id="receiveTitle">Resevwa koli mwen</h3>
+          <p id="receiveText">Nou resevwa koli ou achte sou entènèt epi transpòte li pou Ayiti.</p>
+          <button class="btn" type="button" onclick="togglePanel('colisForm',true)">Resevwa koli mwen</button>
+          <div id="colisForm" class="form-panel">
+            <h3>Fòm resepsyon koli</h3>
+            <button type="button" class="btn secondary" onclick="togglePanel('colisForm',false)">✕ Fèmen</button>
+            <div class="address-box">
+              <h4>🇺🇸 ADRES RESEPSYON BENOVA SHIPPING</h4>
+              <p>Mete adrès sa a sou sit kote w ap achte pwodwi ou yo.</p>
+              <p><b>Non:</b> Benchel</p><p><b>Siyati:</b> Baptiste</p>
+              <p><b>Telefòn:</b> +1 786 538 0006</p><p><b>Adrès:</b> 6600 NW 12th Ave, Suite 215</p>
+              <p><b>Vil:</b> Fort Lauderdale</p><p><b>Eta:</b> Florida</p><p><b>ZIP Code:</b> 33309-1147</p><p><b>ID:</b> BB589559</p>
+              <button type="button" class="btn" onclick="copyAddress()">Kopye tout adrès la</button>
+            </div>
+            <form onsubmit="bsRequireLoginForParcel(event)">
+              <input class="field" id="cNom" required placeholder="Non konplè">
+              <input class="field" id="cTel" type="tel" required placeholder="Nimewo WhatsApp">
+              <input class="field" id="cSit" required placeholder="Sit kote ou achte a">
+              <input class="field" id="cSuivi" required placeholder="Nimewo tracking koli a">
+              <label for="cLivrezon">Ki jan ou vle resevwa koli ou?</label>
+              <select class="field" id="cLivrezon" required><option value="">Chwazi fason livrezon an</option><option value="M ap vin pran koli a nan depo Delmas">Vin pran koli a nan depo Delmas</option><option value="Livrezon lakay mwen">Livrezon lakay mwen</option></select>
+              <textarea class="field" id="cDetay" placeholder="Deskripsyon koli a"></textarea>
+              <button class="btn" type="submit">Voye enfòmasyon koli mwen</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section green">
+      <h2 id="storesTitle">Kote ou ka achte?</h2><p class="sub" id="storesSub">Nou ka ede ou fè acha sou plizyè sit entènasyonal.</p>
+      <div class="stores"><div class="store">SHEIN</div><div class="store">TEMU</div><div class="store">AMAZON</div><div class="store">AliExpress</div><div class="store">Alibaba</div><div class="store" id="other">Lòt sit</div></div>
+    </section>
+
+    <section class="section tracking" id="tracking">
+      <h2 id="trackTitle">Swiv koli ou</h2><p id="trackText">Antre nimewo swivi ou pou jwenn enfòmasyon sou koli ou.</p>
+      <form class="trackform" onsubmit="trackParcel(event)"><input id="trackingNumber" type="text" placeholder="Antre nimewo swivi ou" required><button type="submit" id="trackButton">SWIV KOUNYE A</button></form>
+      <p id="trackMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section" id="delivery">
+      <h2 id="deliveryTitle">Kijan ou ka resevwa koli ou?</h2>
+      <div class="delivery">
+        <div><div class="symbol">🏢</div><h3 id="pickupTitle">Retrè nan depo</h3><p id="pickupText">Vin chèche koli ou nan depo Benova Shipping nan Delmas.</p></div>
+        <div><div class="symbol">🚚</div><h3 id="homeTitle">Livrezon lakay</h3><p id="homeText">Nou livre koli ou dirèkteman lakay ou nan zòn sèvis nou an.</p></div>
+      </div>
+      <p class="sub" style="margin-top:22px">📍 Delmas, Ayiti — premye zòn sèvis nou.</p>
+    </section>
+
+    <section class="section green" id="payment">
+      <h2>Modalite peman</h2><p class="sub">Gade enfòmasyon depo ak kondisyon peman Benova Shipping yo.</p>
+      <button class="btn" type="button" onclick="bsOpenPayment()">💳 MODE PEMAN & MODALITE</button>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>BENOVA <span>SHIPPING</span></h2><p id="footerText">N ap achte epi resevwa koli pou ou.</p><p>Delmas, Ayiti</p><p>© 2026 Benova Shipping — Tout dwa rezève.</p>
+  </footer>
+
+  <section id="benova-admin" hidden>
+    <button class="bs-admin-close" type="button" onclick="benovaCloseAdmin()">✕ Fèmen</button>
+    <h2 style="color:#087b43">BENOVA SHIPPING — ADMIN</h2>
+    <div id="admin-login"><h3>Konekte Administratè</h3><input id="admin-email" type="email" placeholder="Imèl administratè"><input id="admin-password" type="password" placeholder="Modpas"><button class="admin-action" type="button" onclick="benovaLogin()">Konekte</button></div>
+    <div id="admin-panel" hidden><h3>Jesyon koli yo</h3><button class="admin-action" type="button" onclick="benovaLoad()">Rafrechi lis la</button><div id="admin-colis" style="margin-top:15px"></div><button class="admin-action" type="button" onclick="benovaLogout()">Dekonekte</button></div>
+    <p id="admin-message" role="status"></p>
+  </section>
+
+  <div id="bsPaymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="bs-payment-box">
+      <h2 id="paymentTitle">BENOVA SHIPPING</h2><p style="text-align:center">Chwazi metòd ou vle itilize pou fè depo a.</p>
+      <h3>💳 Chwazi metòd peman</h3>
+      <label class="bs-choice"><input type="radio" name="bsMethod" value="MonCash" onchange="bsSelectPayment()"><span><strong>🟢 MonCash</strong><br>(509) 46938969</span></label>
+      <label class="bs-choice"><input type="radio" name="bsMethod" value="NatCash" onchange="bsSelectPayment()"><span><strong>🔵 NatCash</strong><br>(509) 35641081</span></label>
+      <div class="bs-deposit-info" id="bsDepositInfo"><strong>NON POU DEPO:</strong><br>Benchel Baptiste<br><br>Chwazi MonCash oswa NatCash.</div>
+      <h3>📋 Modalite peman</h3>
+      <div class="bs-rules">• Kliyan an peye 100% pri pwodwi a davans.<br>• Frè sèvis la se 15%.<br>• Lè koli a rive, kliyan an peye frè livrezon ak frè sèvis la.</div>
+      <h3>📤 Konfime depo ou</h3>
+      <form id="bsPaymentForm" onsubmit="bsSubmitPayment(event)">
+        <label class="bs-label" for="bsTransferName">Non moun ki fè transfè a</label><input type="text" id="bsTransferName" placeholder="Antre non konplè ou" required>
+        <label class="bs-label" for="bsTransferPhone">Nimewo telefòn transfè a</label><input type="tel" id="bsTransferPhone" placeholder="Antre nimewo telefòn ou" required>
+        <label class="bs-label" for="bsTransferAmount">Montan ou depoze (USD)</label><input type="number" id="bsTransferAmount" placeholder="Montan an" min="1" step="0.01" required>
+        <label class="bs-label" for="bsPaymentProof">Foto prèv peman</label><input type="file" id="bsPaymentProof" accept="image/*" required>
+        <button class="bs-open-btn" type="submit">VOYE ENFÒMASYON SOU WHATSAPP</button>
+      </form>
+      <p style="font-size:13px;color:#666;margin-top:8px">Nòt: sit la ap prepare mesaj la sou WhatsApp. Apre WhatsApp ouvri, tache foto prèv peman an manyèlman. Foto a poko estoke nan bazdone a.</p>
+      <button class="bs-close-btn" type="button" onclick="bsClosePayment()">✕ FÈMEN</button>
+    </div>
+  </div>
+
+  <a class="whatsapp-float" href="https://wa.me/50935641081?text=Bonjou%20BENOVA%20SHIPPING" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="admin-link" href="#" onclick="document.getElementById('benova-admin').hidden=false;return false;">🔒 Admin</a>
+
+  <script>
+    // Konfigirasyon Supabase Benova Shipping
+    const BNV_URL = "https://vvcrgwegpdghabniaccb.supabase.co";
+    const BNV_KEY = "sb_publishable_rKIgi9TSzU_spu2otLleGg_vVLdO7eS";
+    let bsCustomerToken = "";
+    let bsCustomerUser = null;
+    let bsCustomerRefreshToken = "";
+    let bsCustomerExpiresAt = 0;
+    const BS_SESSION_KEY = "benova_customer_session_v1";
+    let bnvToken = "";
+
+    function bsSaveCustomerSession(data) {
+      bsCustomerToken = data.access_token || "";
+      bsCustomerRefreshToken = data.refresh_token || bsCustomerRefreshToken;
+      bsCustomerUser = data.user || bsCustomerUser;
+      bsCustomerExpiresAt = data.expires_at
+        ? Number(data.expires_at) * (Number(data.expires_at) < 10000000000 ? 1000 : 1)
+        : Date.now() + (Number(data.expires_in || 3600) * 1000);
+      if (!bsCustomerToken || !bsCustomerRefreshToken) return;
+      try {
+        localStorage.setItem(BS_SESSION_KEY, JSON.stringify({
+          access_token: bsCustomerToken,
+          refresh_token: bsCustomerRefreshToken,
+          expires_at: bsCustomerExpiresAt,
+          user: bsCustomerUser
+        }));
+      } catch (e) {
+        console.warn("Sesyon kliyan an pa kapab estoke sou aparèy sa a.", e);
+      }
+    }
+
+    function bsClearCustomerSession() {
+      bsCustomerToken = "";
+      bsCustomerRefreshToken = "";
+      bsCustomerExpiresAt = 0;
+      bsCustomerUser = null;
+      try { localStorage.removeItem(BS_SESSION_KEY); } catch (e) {}
+    }
+
+    async function bsRestoreCustomerSession() {
+      try {
+        const saved = localStorage.getItem(BS_SESSION_KEY);
+        if (!saved) return false;
+        const session = JSON.parse(saved);
+        if (!session || !session.refresh_token) {
+          bsClearCustomerSession();
+          return false;
+        }
+        bsCustomerToken = session.access_token || "";
+        bsCustomerRefreshToken = session.refresh_token;
+        bsCustomerUser = session.user || null;
+        bsCustomerExpiresAt = Number(session.expires_at || 0);
+        if (!bsCustomerToken || !bsCustomerExpiresAt || Date.now() >= bsCustomerExpiresAt - 60000) {
+          const refreshed = await bsRefreshCustomerSession();
+          if (!refreshed) return false;
+        }
+        if (!bsCustomerUser && bsCustomerToken) {
+          const userResponse = await fetch(BNV_URL + "/auth/v1/user", {headers:{apikey:BNV_KEY,Authorization:"Bearer "+bsCustomerToken}});
+          if (userResponse.ok) {
+            bsCustomerUser = await userResponse.json();
+            bsSaveCustomerSession({access_token:bsCustomerToken,refresh_token:bsCustomerRefreshToken,expires_at:bsCustomerExpiresAt,user:bsCustomerUser});
+          }
+        }
+        return !!bsCustomerToken;
+      } catch (e) {
+        bsClearCustomerSession();
+        return false;
+      }
+    }
+
+    async function bsRefreshCustomerSession() {
+      if (!bsCustomerRefreshToken) return false;
+      try {
+        const r = await fetch(BNV_URL + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: {"Content-Type":"application/json", apikey:BNV_KEY},
+          body: JSON.stringify({refresh_token:bsCustomerRefreshToken})
+        });
+        const data = await r.json();
+        if (!r.ok || !data.access_token) throw new Error(data.message || "Sesyon an ekspire.");
+        bsSaveCustomerSession(data);
+        return true;
+      } catch (e) {
+        bsClearCustomerSession();
+        return false;
+      }
+    }
+
+    async function bsEnsureCustomerSession() {
+      if (!bsCustomerToken) return await bsRestoreCustomerSession();
+      if (bsCustomerExpiresAt && Date.now() >= bsCustomerExpiresAt - 60000) {
+        return await bsRefreshCustomerSession();
+      }
+      return true;
+    }
+
+    function togglePanel(id, open) {
+      const panel = document.getElementById(id);
+      if (panel) panel.style.display = open ? "block" : "none";
+    }
+    function bsShowLogin() {
+      const area = document.getElementById("bsCustomerArea");
+      area.hidden = false;
+      document.getElementById("bsRegisterForm").hidden = true;
+      document.getElementById("bsLoginForm").hidden = false;
+      document.getElementById("bsCustomerDashboard").hidden = true;
+      document.getElementById("bsCustomerMessage").textContent = "";
+      area.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function bsShowRegister() {
+      const area = document.getElementById("bsCustomerArea");
+      area.hidden = false;
+      document.getElementById("bsRegisterForm").hidden = false;
+      document.getElementById("bsLoginForm").hidden = true;
+      document.getElementById("bsCustomerDashboard").hidden = true;
+      document.getElementById("bsCustomerMessage").textContent = "";
+    }
+    async function bsRegister() {
+      const msg=document.getElementById("bsCustomerMessage");
+      const nom=document.getElementById("bsName").value.trim();
+      const tel=document.getElementById("bsPhone").value.trim();
+      const email=document.getElementById("bsRegisterEmail").value.trim();
+      const password=document.getElementById("bsRegisterPassword").value;
+      if(!nom||!tel||!email||password.length<6){msg.textContent="Ranpli tout chan yo. Modpas la dwe gen omwen 6 karaktè.";return;}
+      msg.textContent="N ap kreye kont ou...";
+      try{
+        const r=await fetch(BNV_URL+"/auth/v1/signup",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY},body:JSON.stringify({email,password,data:{nom_complet:nom,telephone:tel}})});
+        const data=await r.json();
+        if(!r.ok)throw new Error(data.msg||data.message||data.error_description||"Enskripsyon echwe.");
+        if(data.session){bsSaveCustomerSession({...data.session,user:data.user||data.session.user||null});bsOpenDashboard();}
+        else{bsShowLogin();msg.textContent="Kont la kreye! Verifye imèl ou pou konfime kont lan, apre sa konekte.";}
+      }catch(e){msg.textContent="Erè: "+e.message;}
+    }
+    async function bsCustomerLogin(){
+      const msg=document.getElementById("bsCustomerMessage");
+      const email=document.getElementById("bsLoginEmail").value.trim();
+      const password=document.getElementById("bsLoginPassword").value;
+      if(!email||!password){msg.textContent="Antre imèl ak modpas ou.";return;}
+      msg.textContent="Koneksyon an ap fèt...";
+      try{
+        const r=await fetch(BNV_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY},body:JSON.stringify({email,password})});
+        const data=await r.json();if(!r.ok)throw new Error(data.msg||data.message||"Imèl oswa modpas pa bon.");
+        bsSaveCustomerSession(data);bsOpenDashboard();
+      }catch(e){msg.textContent="Erè: "+e.message;}
+    }
+    function bsOpenDashboard(){
+      document.getElementById("bsRegisterForm").hidden=true;
+      document.getElementById("bsLoginForm").hidden=true;
+      document.getElementById("bsCustomerDashboard").hidden=false;
+      document.getElementById("bsCustomerInfo").textContent="Ou konekte ak: "+((bsCustomerUser&&bsCustomerUser.email)||"");
+      document.getElementById("bsCustomerMessage").textContent="Byenveni sou Benova Shipping!";
+    }
+    async function bsForgotPassword(){
+      const msg=document.getElementById("bsCustomerMessage");
+      const email=document.getElementById("bsLoginEmail").value.trim();
+      if(!email){msg.textContent="Antre imèl ou anvan.";return;}
+      try{
+        const r=await fetch(BNV_URL+"/auth/v1/recover",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY},body:JSON.stringify({email})});
+        if(!r.ok){const data=await r.json();throw new Error(data.message||"Nou pa kapab voye lyen an.");}
+        msg.textContent="Si imèl la anrejistre, w ap resevwa yon lyen pou chanje modpas ou.";
+      }catch(e){msg.textContent="Erè: "+e.message;}
+    }
+    async function bsCustomerLogout(){
+      try{if(bsCustomerToken)await fetch(BNV_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:BNV_KEY,Authorization:"Bearer "+bsCustomerToken}});}catch(e){}
+      bsClearCustomerSession();
+      document.getElementById("bsCustomerDashboard").hidden=true;
+      document.getElementById("bsCustomerArea").hidden=true;
+      document.getElementById("bsLoginPassword").value="";
+    }
+    function voyeMesajBenova(mesaj){
+      const url="https://wa.me/50935641081?text="+encodeURIComponent(mesaj);
+      const tab=window.open(url,"_blank","noopener");
+      if(!tab) window.location.href=url;
+    }
+    function envoyerAchat(e){
+      e.preventDefault();
+      const mesaj=`DEMANN ACHAT BENOVA SHIPPING\nNon: ${document.getElementById("aNom").value.trim()}\nTelefòn: ${document.getElementById("aTel").value.trim()}\nSit: ${document.getElementById("aSite").value}\nLyen: ${document.getElementById("aLien").value.trim()}\nPwodwi: ${document.getElementById("aPwodwi").value.trim()}\nPri USD: ${document.getElementById("aPri").value}\nKantite: ${document.getElementById("aKantite").value}\nGwosè/Koulè: ${document.getElementById("aGwose").value.trim()}\nNòt: ${document.getElementById("aNot").value.trim()}`;
+      voyeMesajBenova(mesaj);
+    }
+    async function envoyerColis(e, whatsappTab=null){
+      e.preventDefault();
+      const form=e.target;const bouton=form.querySelector('button[type="submit"]');
+      bouton.disabled=true;bouton.textContent="Anrejistreman...";
+      const done={nom_client:document.getElementById("cNom").value.trim(),telephone:document.getElementById("cTel").value.trim(),site_achat:document.getElementById("cSit").value.trim(),numero_tracking:document.getElementById("cSuivi").value.trim(),deskripsyon_colis:document.getElementById("cDetay").value.trim(),mode_livraison:document.getElementById("cLivrezon").value,statut:"An atant"};
+      try{
+        const repons=await fetch(BNV_URL+"/rest/v1/colis",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY,Authorization:"Bearer "+bsCustomerToken,Prefer:"return=minimal"},body:JSON.stringify(done)});
+        if(!repons.ok)throw new Error(await repons.text());
+        const mesaj=`RESEPSYON COLIS BENOVA SHIPPING\nNon: ${done.nom_client}\nTelefòn: ${done.telephone}\nSit acha: ${done.site_achat}\nTracking: ${done.numero_tracking}\nLivrezon: ${done.mode_livraison}\nDetay: ${done.deskripsyon_colis}`;
+        alert("Enfòmasyon koli a anrejistre! Estati li: An atant.");
+        const waUrl="https://wa.me/50935641081?text="+encodeURIComponent(mesaj);
+        if(whatsappTab&&!whatsappTab.closed){whatsappTab.location.href=waUrl;}else{voyeMesajBenova(mesaj);}
+        form.reset();togglePanel("colisForm",false);
+      }catch(erreur){if(whatsappTab&&!whatsappTab.closed)whatsappTab.close();alert("ERÈ: "+erreur.message+"\nSi pwoblèm nan kontinye, kontakte Benova Shipping.");}
+      finally{bouton.disabled=false;bouton.textContent="Voye enfòmasyon koli mwen";}
+    }
+    async function bsRequireLoginForParcel(event){
+      event.preventDefault();
+      const whatsappTab=window.open("about:blank","_blank");
+      const konekte = await bsEnsureCustomerSession();
+      if(!konekte){
+        if(whatsappTab&&!whatsappTab.closed)whatsappTab.close();
+        alert("Tanpri konekte sou kont Benova ou anvan ou voye enfòmasyon koli a.");
+        bsShowLogin();
+        return false;
+      }
+      return envoyerColis(event,whatsappTab);
+    }
+    async function trackParcel(event){
+      if(event)event.preventDefault();
+      const tracking=document.getElementById("trackingNumber").value.trim();
+      const message=document.getElementById("trackMessage");
+      if(!tracking){message.textContent="Tanpri antre nimewo tracking ou.";return;}
+      message.textContent="N ap verifye koli ou...";
+      try{
+        const r=await fetch(BNV_URL+"/rest/v1/rpc/swiv_colis",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY},body:JSON.stringify({p_tracking:tracking})});
+        if(!r.ok)throw new Error(await r.text());
+        const rows=await r.json();
+        if(!rows||!rows.length){message.textContent="Nou pa jwenn koli sa a. Verifye nimewo tracking la.";return;}
+        message.textContent="Estati koli ou: "+(rows[0].statut||"Pa disponib")+"\nDat resepsyon: "+(rows[0].date_reception||"Pa disponib");
+      }catch(e){message.textContent="Nou pa kapab verifye koli a kounye a. Verifye koneksyon an oswa kontakte nou sou WhatsApp.";}
+    }
+
+    function benovaCloseAdmin(){
+      const admin=document.getElementById("benova-admin");
+      if(admin) admin.hidden=true;
+    }
+
+    async function benovaLogin(){
+      const msg=document.getElementById("admin-message");msg.textContent="Koneksyon an ap fèt...";
+      try{
+        const r=await fetch(BNV_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY},body:JSON.stringify({email:document.getElementById("admin-email").value.trim(),password:document.getElementById("admin-password").value})});
+        const data=await r.json();if(!r.ok)throw new Error(data.msg||data.message||"Koneksyon echwe");
+        const token=data.access_token;
+        const check=await fetch(BNV_URL+"/rest/v1/admin_users?select=user_id&user_id=eq."+encodeURIComponent(data.user.id),{headers:{apikey:BNV_KEY,Authorization:"Bearer "+token}});
+        const admins=await check.json();if(!check.ok||!admins.length)throw new Error("Kont sa a pa gen dwa administratè.");
+        bnvToken=token;document.getElementById("admin-login").hidden=true;document.getElementById("admin-panel").hidden=false;msg.textContent="Byenveni nan Dashboard BENOVA SHIPPING.";benovaLoad();
+      }catch(e){msg.textContent="Erè: "+e.message;}
+    }
+    async function benovaLoad(){
+      const area=document.getElementById("admin-colis");area.textContent="Ap chèche koli yo...";
+      try{
+        const r=await fetch(BNV_URL+"/rest/v1/colis?select=*&order=created_at.desc",{headers:{apikey:BNV_KEY,Authorization:"Bearer "+bnvToken}});
+        const rows=await r.json();if(!r.ok)throw new Error("Nou pa kapab chaje koli yo: "+JSON.stringify(rows));
+        area.replaceChildren();if(!rows.length){area.textContent="Pa gen koli pou kounye a.";return;}
+        rows.forEach(c=>{
+          const card=document.createElement("div");card.className="admin-card";
+          const info=document.createElement("p");info.textContent="Tracking: "+(c.numero_tracking||"Pa bay")+" | Non: "+(c.nom_client||"")+" | Telefòn: "+(c.telephone||"")+" | Sit: "+(c.site_achat||"")+" | Livrezon: "+(c.mode_livraison||"")+" | Detay: "+(c.deskripsyon_colis||"")+" | Dat: "+(c.date_reception||"");card.appendChild(info);
+          const select=document.createElement("select");["An atant","Resevwa nan depo","An transpò","Rive Ayiti","Disponib pou pran","Livre"].forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;if(s===c.statut)o.selected=true;select.appendChild(o);});
+          const btn=document.createElement("button");btn.type="button";btn.textContent="Sove nouvo estati";btn.onclick=()=>benovaUpdate(c,select.value);card.appendChild(select);card.appendChild(btn);area.appendChild(card);
+        });
+      }catch(e){area.textContent="Erè: "+e.message;}
+    }
+    async function benovaUpdate(colis,statut){
+      if(statut===colis.statut){alert("Estati sa a deja anrejistre.");return;}
+      let telephone=String(colis.telephone||"").replace(/\D/g,"");if(telephone.length===8)telephone="509"+telephone;
+      const whatsappTab=telephone.length>=11?window.open("about:blank","_blank"):null;
+      try{
+        const chanjman={statut};
+        if(statut==="Resevwa nan depo")chanjman.date_reception=new Date().toISOString().slice(0,10);
+        const r=await fetch(BNV_URL+"/rest/v1/colis?id=eq."+encodeURIComponent(colis.id),{method:"PATCH",headers:{apikey:BNV_KEY,Authorization:"Bearer "+bnvToken,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(chanjman)});
+        if(!r.ok)throw new Error(await r.text());
+        const mesaj="Bonjou "+(colis.nom_client||"")+" !\n\nBenova Shipping ap enfòme w sou koli ou.\n\nTracking: "+(colis.numero_tracking||"")+"\nNouvo estati: "+statut+"\n\nMèsi paske ou fè Benova Shipping konfyans!";
+        if(whatsappTab){whatsappTab.location.href="https://wa.me/"+telephone+"?text="+encodeURIComponent(mesaj);}else{alert("Estati koli a mete ajou. Nimewo kliyan an pa disponib oswa navigatè a bloke WhatsApp.");}
+        benovaLoad();
+      }catch(e){if(whatsappTab)whatsappTab.close();alert("Erè pandan mizajou: "+e.message);}
+    }
+    function benovaLogout(){bnvToken="";document.getElementById("admin-login").hidden=false;document.getElementById("admin-panel").hidden=true;document.getElementById("admin-password").value="";document.getElementById("admin-message").textContent="Ou dekonekte.";}
+
+    function bsOpenPayment(){document.getElementById("bsPaymentModal").style.display="block";document.body.style.overflow="hidden";}
+    function bsClosePayment(){document.getElementById("bsPaymentModal").style.display="none";document.body.style.overflow="";}
+    function bsSelectPayment(){
+      const selected=document.querySelector('input[name="bsMethod"]:checked');const info=document.getElementById("bsDepositInfo");if(!selected)return;
+      if(selected.value==="MonCash"){info.innerHTML="<strong>🟢 MONCASH</strong><br>Nimewo: (509) 46938969<br><strong>Sou non: Benchel Baptiste</strong>";}
+      else{info.innerHTML="<strong>🔵 NATCASH</strong><br>Nimewo: (509) 35641081<br><strong>Sou non: Benchel Baptiste</strong>";}
+    }
+    function bsSubmitPayment(e){
+      e.preventDefault();const method=document.querySelector('input[name="bsMethod"]:checked');
+      if(!method){alert("Tanpri chwazi MonCash oswa NatCash.");return;}
+      const proof=document.getElementById("bsPaymentProof").files[0];
+      const amount=Number(document.getElementById("bsTransferAmount").value);
+      if(!Number.isFinite(amount)||amount<=0){alert("Antre yon montan peman ki valab.");return;}
+      if(!proof||!proof.type.startsWith("image/")){alert("Tanpri chwazi yon foto prèv peman.");return;}
+      if(proof.size>8*1024*1024){alert("Foto a twò gwo. Chwazi yon foto ki pa depase 8 MB.");return;}
+      const mesaj="PRÈV PEMAN — BENOVA SHIPPING\nMetòd: "+method.value+"\nNon transfè: "+document.getElementById("bsTransferName").value.trim()+"\nTelefòn transfè: "+document.getElementById("bsTransferPhone").value.trim()+"\nMontan: "+amount.toFixed(2)+" USD\n\nM ap tache foto prèv peman an nan WhatsApp.";
+      voyeMesajBenova(mesaj);
+      alert("WhatsApp ap ouvri. Tanpri tache foto prèv peman ou a nan konvèsasyon an anvan ou voye mesaj la.");
+    }
+    function copyAddress(){
+      const address="Benchel Baptiste\n+17865380006\n6600 NW 12th Ave, Suite 215\nFort Lauderdale, Florida 33309-1147\nBB589559";
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(address).then(()=>alert("Adrès la kopye!" )).catch(()=>window.prompt("Kopye adrès sa a:",address));}
+      else{window.prompt("Kopye adrès sa a:",address);}
+    }
+
+    const translations={
+      ht:{headline:"N ap achte epi resevwa koli pou ou.",intro:"Ou chwazi pwodwi ou sou sit entènasyonal yo. Nou achte li pou ou, resevwa koli ou epi ede ou jwenn li an Ayiti.",heroBtn:"DEKOUVRI SÈVIS NOU",servicesTitle:"De fason nou ka ede ou",servicesSub:"Chwazi sèvis ki koresponn ak bezwen ou.",buyTitle:"Achte pou mwen",buyText:"Nou achte pwodwi ou vle yo sou sit entènasyonal yo.",receiveTitle:"Resevwa koli mwen",receiveText:"Nou resevwa koli ou achte sou entènèt epi transpòte li pou Ayiti.",storesTitle:"Kote ou ka achte?",storesSub:"Nou ka ede ou fè acha sou plizyè sit entènasyonal.",other:"Lòt sit",trackTitle:"Swiv koli ou",trackText:"Antre nimewo swivi ou pou jwenn enfòmasyon sou koli ou.",trackButton:"SWIV KOUNYE A",deliveryTitle:"Kijan ou ka resevwa koli ou?",pickupTitle:"Retrè nan depo",pickupText:"Vin chèche koli ou nan depo Benova Shipping nan Delmas.",homeTitle:"Livrezon lakay",homeText:"Nou livre koli ou dirèkteman lakay ou nan zòn sèvis nou an.",footerText:"N ap achte epi resevwa koli pou ou.",trackPlaceholder:"Antre nimewo swivi ou"},
+      fr:{headline:"Nous achetons et recevons vos colis.",intro:"Choisissez vos produits sur les sites internationaux. Nous achetons pour vous, recevons vos colis et vous aidons à les obtenir en Haïti.",heroBtn:"DÉCOUVRIR NOS SERVICES",servicesTitle:"Deux façons de vous aider",servicesSub:"Choisissez le service adapté à vos besoins.",buyTitle:"Acheter pour moi",buyText:"Nous achetons les produits que vous souhaitez sur les sites internationaux.",receiveTitle:"Recevoir mes colis",receiveText:"Nous recevons vos colis achetés en ligne et les transportons en Haïti.",storesTitle:"Où pouvez-vous acheter ?",storesSub:"Nous pouvons vous aider à acheter sur plusieurs sites internationaux.",other:"Autres sites",trackTitle:"Suivre votre colis",trackText:"Entrez votre numéro de suivi pour obtenir des informations sur votre colis.",trackButton:"SUIVRE MAINTENANT",deliveryTitle:"Comment recevoir votre colis ?",pickupTitle:"Retrait au dépôt",pickupText:"Venez récupérer votre colis au dépôt Benova Shipping à Delmas.",homeTitle:"Livraison à domicile",homeText:"Nous livrons votre colis directement chez vous dans notre zone de service.",footerText:"Nous achetons et recevons vos colis.",trackPlaceholder:"Entrez votre numéro de suivi"},
+      en:{headline:"We buy and receive packages for you.",intro:"Choose your products from international websites. We buy for you, receive your packages and help you get them in Haiti.",heroBtn:"DISCOVER OUR SERVICES",servicesTitle:"Two ways we can help",servicesSub:"Choose the service that fits your needs.",buyTitle:"Buy for me",buyText:"We buy the products you want from international websites.",receiveTitle:"Receive my packages",receiveText:"We receive your online purchases and transport them to Haiti.",storesTitle:"Where can you shop?",storesSub:"We can help you shop from several international websites.",other:"Other sites",trackTitle:"Track your package",trackText:"Enter your tracking number to get information about your package.",trackButton:"TRACK NOW",deliveryTitle:"How can you receive your package?",pickupTitle:"Warehouse pickup",pickupText:"Pick up your package at the Benova Shipping depot in Delmas.",homeTitle:"Home delivery",homeText:"We deliver your package directly to your home in our service area.",footerText:"We buy and receive packages for you.",trackPlaceholder:"Enter your tracking number"}
+    };
+    function setLang(lang){
+      const t=translations[lang];if(!t)return;document.documentElement.lang=lang;
+      document.querySelectorAll("[data-"+lang+"]").forEach(el=>el.textContent=el.dataset[lang]);
+      Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el){if(id==="trackPlaceholder")el.placeholder=t[id];else el.textContent=t[id];}});
+    }
+    // Retabli sesyon kliyan an lè paj la ouvri oswa rafrechi.
+    window.addEventListener("DOMContentLoaded", async function(){
+      const restored = await bsRestoreCustomerSession();
+      if (restored && bsCustomerUser) {
+        document.getElementById("bsCustomerArea").hidden = false;
+        bsOpenDashboard();
+      }
+    });
+
+    // Akses rapid admin: ajoute ?admin=1 nan fen adrès sit la.
+    if(new URLSearchParams(window.location.search).get("admin")==="1"){document.getElementById("benova-admin").hidden=false;}
+    document.getElementById("bsPaymentModal").addEventListener("click",function(e){if(e.target===this)bsClosePayment();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")bsClosePayment();});
+  </script>
+</body>
+</html>
