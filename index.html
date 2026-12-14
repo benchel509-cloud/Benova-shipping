@@ -358,7 +358,7 @@
       e.preventDefault();
       const form=e.target;const bouton=form.querySelector('button[type="submit"]');
       bouton.disabled=true;bouton.textContent="Anrejistreman...";
-      const done={nom_client:document.getElementById("cNom").value.trim(),telephone:document.getElementById("cTel").value.trim(),site_achat:document.getElementById("cSit").value.trim(),numero_tracking:document.getElementById("cSuivi").value.trim(),deskripsyon_colis:document.getElementById("cDetay").value.trim(),mode_livraison:document.getElementById("cLivrezon").value,statut:"Resevwa nan depo",date_reception:new Date().toISOString().slice(0,10)};
+      const done={nom_client:document.getElementById("cNom").value.trim(),telephone:document.getElementById("cTel").value.trim(),site_achat:document.getElementById("cSit").value.trim(),numero_tracking:document.getElementById("cSuivi").value.trim(),deskripsyon_colis:document.getElementById("cDetay").value.trim(),mode_livraison:document.getElementById("cLivrezon").value,statut:"An atant",
       try{
         const repons=await fetch(BNV_URL+"/rest/v1/colis",{method:"POST",headers:{"Content-Type":"application/json",apikey:BNV_KEY,Authorization:"Bearer "+bsCustomerToken,Prefer:"return=minimal"},body:JSON.stringify(done)});
         if(!repons.ok)throw new Error(await repons.text());
